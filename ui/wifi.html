@@ -1,0 +1,79 @@
+<!-- Wi-Fi fallback panel: connected network, saved networks, native menu shortcut. -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="wifi.css" />
+    <title>Wi-Fi</title>
+  </head>
+  <body>
+    <div class="panel">
+      <header class="header">
+        <div class="titles">
+          <span class="title">Wi-Fi</span>
+          <span id="status" class="status">Cargando…</span>
+        </div>
+        <div class="controls">
+          <button id="refresh" class="refresh" title="Actualizar" aria-label="Actualizar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.6 12a7.6 7.6 0 1 1-2.4-5.5" />
+              <path d="M19.7 4.8v4.4h-4.4" />
+            </svg>
+          </button>
+          <label class="switch">
+            <input id="power" type="checkbox" />
+            <span class="track"></span>
+          </label>
+        </div>
+      </header>
+
+      <div id="hint" class="hint hidden"></div>
+
+      <div id="sections" class="sections">
+        <section id="connected-section" class="section hidden">
+          <div class="section-label">Red conectada</div>
+          <div id="connected-list" class="networks"></div>
+        </section>
+
+        <section id="known-section" class="section hidden">
+          <div class="section-label">Redes conocidas</div>
+          <div id="known-list" class="networks"></div>
+        </section>
+
+        <div id="empty" class="empty hidden"></div>
+      </div>
+
+      <button id="native" class="native">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <path d="M3.4 9.2a13 13 0 0 1 17.2 0" />
+          <path d="M6.4 12.4a8.6 8.6 0 0 1 11.2 0" />
+          <path d="M9.5 15.6a4.2 4.2 0 0 1 5 0" />
+          <circle cx="12" cy="18.6" r="0.9" fill="currentColor" stroke="none" />
+        </svg>
+        <span id="native-label">Ver redes cercanas…</span>
+      </button>
+
+      <button id="open" class="open">Configuración de Wi-Fi…</button>
+
+      <div id="password" class="password hidden">
+        <form id="password-form" class="password-card">
+          <div class="password-head">Conectar a <strong id="password-ssid"></strong></div>
+          <input
+            id="password-input"
+            type="password"
+            placeholder="Contraseña"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div id="password-error" class="password-error"></div>
+          <div class="password-actions">
+            <button type="button" id="password-cancel" class="btn secondary">Cancelar</button>
+            <button type="submit" id="password-submit" class="btn primary">Conectar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="wifi.js"></script>
+  </body>
+</html>

@@ -1,0 +1,109 @@
+<!-- Volume mixer: output device, per-app audio, microphone and 150% boost. -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="volume.css" />
+    <title>Volumen</title>
+  </head>
+  <body>
+    <div class="panel">
+      <header class="header">
+        <div class="title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+            <path d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12" />
+          </svg>
+          <span>Volumen</span>
+        </div>
+        <div class="header-actions">
+          <label class="boost" id="boost-control" title="Boost hasta 150% con limitador suave">
+            <span class="boost-label">Máx 150%</span>
+            <span class="boost-track"><i></i></span>
+            <input id="boost" type="checkbox" />
+          </label>
+          <button id="settings" class="settings" title="Configuración de sonido" aria-label="Configuración de sonido">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="12" cy="12" r="3.1" />
+              <path d="M12 3.4v2.1M12 18.5v2.1M3.4 12h2.1M18.5 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M5.9 18.1l1.5-1.5M16.6 7.4l1.5-1.5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="permission" class="permission hidden">
+        <div class="permission-title">Permiso de audio del sistema</div>
+        <div id="permission-text" class="permission-text">
+          MacTaskbarRS necesita grabar el audio del sistema para aplicar volumen por app y boost.
+        </div>
+        <div class="permission-actions">
+          <button id="permission-allow" class="btn primary">Permitir</button>
+          <button id="permission-settings" class="btn secondary">Abrir Ajustes</button>
+        </div>
+      </div>
+
+      <div id="body" class="body">
+        <section class="section">
+          <div class="section-label">Dispositivo de salida</div>
+          <div class="device-row">
+            <button id="output-mute" class="mute-btn" title="Silenciar" aria-label="Silenciar salida">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" />
+                <path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+              </svg>
+            </button>
+            <div class="device-info">
+              <div id="output-name" class="device-name">Cargando…</div>
+              <div class="slider-row">
+                <div class="slider-wrap">
+                  <input id="output-slider" class="slider" type="range" min="0" max="100" value="50" />
+                  <span class="tick" aria-hidden="true"></span>
+                </div>
+                <span id="output-value" class="percent">50%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <div class="section-label-row">
+            <span class="section-label">Aplicaciones</span>
+            <span class="badge">Beta</span>
+          </div>
+          <div id="apps" class="apps"></div>
+          <div id="apps-empty" class="apps-empty hidden">No hay aplicaciones reproduciendo audio.</div>
+          <div class="apps-note">Se aplica con Process Taps y limitador suave.</div>
+        </section>
+
+        <div class="divider"></div>
+
+        <section class="section">
+          <div class="section-label">Entrada (micrófono)</div>
+          <div class="device-row">
+            <button id="input-mute" class="mute-btn" title="Silenciar micrófono" aria-label="Silenciar micrófono">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="3.5" width="6" height="11" rx="3" />
+                <path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21M9 21h6" />
+              </svg>
+            </button>
+            <div class="device-info">
+              <div id="input-name" class="device-name">Cargando…</div>
+              <div class="slider-row">
+                <div class="slider-wrap">
+                  <input id="input-slider" class="slider" type="range" min="0" max="100" value="50" />
+                </div>
+                <span id="input-value" class="percent">50%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="footer-note">Volumen por app y boost &gt;100% con Process Taps.</div>
+    </div>
+    <script src="volume.js"></script>
+  </body>
+</html>

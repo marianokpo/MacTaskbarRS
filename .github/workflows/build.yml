@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust unit tests
+        run: cargo test --release --manifest-path src-tauri/Cargo.toml
+
+      - name: Build app, ZIP and DMG
+        run: |
+          ./scripts/package.sh
+          MACTASKBAR_DMG_SKIP_BUILD=1 ./scripts/dmg.sh
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: MacTaskbarRS-${{ github.sha }}
+          path: |
+            dist/MacTaskbarRS-*.zip
+            dist/MacTaskbarRS-*.dmg
+            dist/MacTaskbarRS-*.dmg.sha256
+          if-no-files-found: error

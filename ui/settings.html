@@ -1,0 +1,128 @@
+<!-- Taskbar customization panel (opened from the taskbar context menu). -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="settings.css" />
+    <title>Configuración de la barra de tareas</title>
+  </head>
+  <body>
+    <div class="panel">
+      <header class="head">
+        <span class="head-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1" />
+            <circle cx="15" cy="6" r="2" />
+            <circle cx="9" cy="12" r="2" />
+            <circle cx="17" cy="18" r="2" />
+          </svg>
+        </span>
+        <div class="head-text">
+          <h1>Configuración de la barra de tareas</h1>
+          <p>Los cambios se aplican al instante y se guardan para el próximo inicio.</p>
+        </div>
+        <button id="close" class="icon-btn" type="button" aria-label="Cerrar" title="Cerrar">
+          <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12" /></svg>
+        </button>
+      </header>
+
+      <main class="content">
+        <section class="group">
+          <h2>Apariencia</h2>
+          <div class="row">
+            <div class="row-text">
+              <span class="row-title">Color de acento</span>
+              <span class="row-desc">Indicadores de apps abiertas, logo de Inicio y controles.</span>
+            </div>
+            <div class="swatches" id="accent-swatches">
+              <button type="button" class="swatch" data-accent="blue" title="Azul" style="--dot:#4cc2ff"></button>
+              <button type="button" class="swatch" data-accent="green" title="Verde" style="--dot:#3ddc97"></button>
+              <button type="button" class="swatch" data-accent="purple" title="Violeta" style="--dot:#b18cff"></button>
+              <button type="button" class="swatch" data-accent="orange" title="Naranja" style="--dot:#ffa657"></button>
+              <button type="button" class="swatch" data-accent="pink" title="Rosa" style="--dot:#ff7ab6"></button>
+            </div>
+          </div>
+          <div class="row column">
+            <div class="row-line">
+              <span class="row-title">Opacidad de la barra</span>
+              <span class="value" id="opacity-value">92 %</span>
+            </div>
+            <input id="opacity" type="range" min="60" max="100" step="1" />
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Barra de tareas</h2>
+          <label class="row switch-row">
+            <span class="row-text">
+              <span class="row-title">Bloquear la barra de tareas</span>
+              <span class="row-desc">Impide anclar, desanclar y reordenar apps fijadas.</span>
+            </span>
+            <input id="lock-taskbar" type="checkbox" class="switch" />
+          </label>
+          <label class="row switch-row">
+            <span class="row-text">
+              <span class="row-title">Mostrar apps abiertas sin ventanas</span>
+              <span class="row-desc">Apps en segundo plano sin ventanas visibles (como el Dock).</span>
+            </span>
+            <input id="show-windowless" type="checkbox" class="switch" />
+          </label>
+          <label class="row switch-row">
+            <span class="row-text">
+              <span class="row-title">Vistas previas al pasar el mouse</span>
+              <span class="row-desc">Muestra miniaturas y acciones de cada ventana al apoyar el puntero.</span>
+            </span>
+            <input id="previews-enabled" type="checkbox" class="switch" />
+          </label>
+          <div class="row column" id="preview-delay-row">
+            <div class="row-line">
+              <span class="row-title">Retardo de las vistas previas</span>
+              <span class="value" id="preview-delay-value">200 ms</span>
+            </div>
+            <input id="preview-delay" type="range" min="0" max="800" step="50" />
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Reloj</h2>
+          <label class="row switch-row">
+            <span class="row-text">
+              <span class="row-title">Mostrar fecha</span>
+              <span class="row-desc">Día de la semana, día y mes debajo de la hora.</span>
+            </span>
+            <input id="show-date" type="checkbox" class="switch" />
+          </label>
+          <label class="row switch-row">
+            <span class="row-text">
+              <span class="row-title">Mostrar segundos</span>
+              <span class="row-desc">La hora se actualiza cada segundo con los segundos visibles.</span>
+            </span>
+            <input id="show-seconds" type="checkbox" class="switch" />
+          </label>
+        </section>
+
+        <section class="group">
+          <h2>Explorador</h2>
+          <label class="row switch-row">
+            <span class="row-text">
+              <span class="row-title">Restaurar la sesión al abrir</span>
+              <span class="row-desc">Recuerda pestañas, panel dividido, carpeta, vista y archivos ocultos.</span>
+            </span>
+            <input id="explorer-restore" type="checkbox" class="switch" />
+          </label>
+          <p class="note">
+            Los favoritos y el zoom del Explorador se guardan siempre, igual que el volumen por app.
+            Las apps fijadas se administran desde el menú contextual de la barra.
+          </p>
+        </section>
+      </main>
+
+      <footer class="foot">
+        <button id="reset" class="btn ghost" type="button">Restablecer ajustes</button>
+        <button id="done" class="btn primary" type="button">Listo</button>
+      </footer>
+    </div>
+    <script src="settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,299 @@
+<!-- Explorer: tabs, navigation, toolbar, sidebar, dual panes, embedded terminal and status bar. -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="vendor/xterm.css" />
+    <link rel="stylesheet" href="explorer.css" />
+    <title>Explorador</title>
+  </head>
+  <body>
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-reload" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4"/><path d="M19.6 4.7v4.5h-4.5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3l8.5 7.5"/><path d="M5.5 9.5V21h13V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.2 4.2"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16l-6.2 7.2V20l-3.6-2v-4.8z"/></symbol>
+      <symbol id="i-copy-path" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M16 8V5.8A1.8 1.8 0 0 0 14.2 4H5.8A1.8 1.8 0 0 0 4 5.8v10.4A1.8 1.8 0 0 0 5.8 18H8"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2 2 0 0 0-2.8-2.8L5.4 16.2z"/><path d="M13.8 6.8l3.4 3.4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3.5 7.2c0-.9.7-1.7 1.7-1.7h4.1l1.8 2.2h7.7c.9 0 1.7.7 1.7 1.7v8.2c0 .9-.7 1.7-1.7 1.7H5.2c-.9 0-1.7-.7-1.7-1.7z"/><path d="M12.2 10.6v5.2M9.6 13.2h5.2"/></symbol>
+      <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5M12.2 12v5.2M9.6 14.6h5.2"/></symbol>
+      <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.5 8.2L20 19M8.5 15.8L20 5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+      <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 4.5h6M9 4.5A2.5 2.5 0 0 0 6.5 7v13.5h11V7A2.5 2.5 0 0 0 15 4.5"/><rect x="8" y="7" width="8" height="4" rx="1"/><path d="M9 13h6M9 16.5h4"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 10.5v6M14 10.5v6"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4.2-1 10.6-10.6a2 2 0 0 0-2.8-2.8L5.4 16.2z"/><path d="M13.8 6.8l3.4 3.4"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4M8.2 13.2l7.6 4"/></symbol>
+      <symbol id="i-split" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M12 4v16"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9l3 3-3 3M13 15.5h4"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.5 5.8 12 5.8 21.2 12 21.2 12 17.5 18.2 12 18.2 2.8 12 2.8 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.3 9.3 0 0 1 12 6c5.5 0 9.2 6 9.2 6a16 16 0 0 1-3.1 3.3M7.1 7.2C4.3 9 2.8 12 2.8 12S6.5 18 12 18c1.2 0 2.4-.3 3.4-.8"/><path d="M9.9 10a3 3 0 0 0 4.2 4.2"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v6M12 7.6v.1"/></symbol>
+      <symbol id="i-details" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="20" cy="6" r=".5"/></symbol>
+      <symbol id="i-icons" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+      <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h4.2l2.1 2.6h6.7A2.5 2.5 0 0 1 21 10.1v7.4a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L19 17"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+      <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4.5v15M16 7v10M20 10v4"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5" width="12" height="14" rx="2"/><path d="M15.5 10l5-3v10l-5-3z"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><path d="M4 4h16v4H4zM5 8v12h14V8M9 12h6"/></symbol>
+      <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5v12H6z"/><path d="M13 3.5v5h5M8.5 13h7M8.5 16.5h5"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5M7.5 17.5l-1 1a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0M16.5 6.5l1-1a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 5v14M4.5 8.5L8 5l3.5 3.5M16 19V5M12.5 15.5L16 19l3.5-3.5"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+      <symbol id="i-open-with" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/></symbol>
+      <symbol id="i-app-window" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M3.5 9h17"/><path d="M8.5 14.5h7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1"/></symbol>
+    </svg>
+
+    <div id="app">
+      <header class="titlebar" data-tauri-drag-region>
+        <div id="tabs" class="tabs"></div>
+        <button id="new-tab" class="tab-plus" title="Nueva pestaña (⌘T)">
+          <svg class="ico"><use href="#i-plus"/></svg>
+        </button>
+        <div class="titlebar-fill" data-tauri-drag-region></div>
+      </header>
+
+      <div class="navrow">
+        <div class="navbtns">
+          <button id="back" class="icon-btn" title="Atrás (⌘[)"><svg class="ico"><use href="#i-back"/></svg></button>
+          <button id="forward" class="icon-btn" title="Adelante (⌘])"><svg class="ico"><use href="#i-forward"/></svg></button>
+          <button id="up" class="icon-btn" title="Subir nivel"><svg class="ico"><use href="#i-up"/></svg></button>
+          <button id="reload" class="icon-btn" title="Recargar (⌘R)"><svg class="ico"><use href="#i-reload"/></svg></button>
+          <button id="home" class="icon-btn" title="Inicio (⌘⇧H)"><svg class="ico"><use href="#i-home"/></svg></button>
+        </div>
+
+        <div id="addressbar" class="addressbar">
+          <div id="crumbs" class="crumbs"></div>
+          <input id="path-input" class="path-input hidden" spellcheck="false" autocomplete="off" />
+          <button id="copy-path" class="address-action" title="Copiar ruta (⌘⌥C)"><svg class="ico"><use href="#i-copy-path"/></svg></button>
+          <button id="edit-path" class="address-action" title="Editar ruta (⌘L)"><svg class="ico"><use href="#i-edit"/></svg></button>
+        </div>
+
+        <div class="searchbox">
+          <svg class="search-ico"><use href="#i-search"/></svg>
+          <input id="search" placeholder="Buscar en esta carpeta…" spellcheck="false" />
+          <button id="deep-btn" class="filter-btn deep-btn" title="Buscar también en subcarpetas (omite Escritorio, Documentos, Descargas, Library, Música, Películas e Imágenes)" aria-label="Buscar en subcarpetas"><svg class="ico"><use href="#i-search"/></svg></button>
+          <button id="filter-btn" class="filter-btn" title="Filtros"><svg class="ico"><use href="#i-filter"/></svg></button>
+          <div id="filter-menu" class="menu filter-menu hidden">
+            <div class="menu-title">Filtrar por tipo</div>
+            <button data-filter-type="all" class="menu-item active">Todos</button>
+            <button data-filter-type="folder" class="menu-item">Carpetas</button>
+            <button data-filter-type="image" class="menu-item">Imágenes</button>
+            <button data-filter-type="code" class="menu-item">Código</button>
+            <button data-filter-type="document" class="menu-item">Documentos</button>
+            <button data-filter-type="audio" class="menu-item">Audio</button>
+            <button data-filter-type="video" class="menu-item">Video</button>
+            <div class="menu-separator"></div>
+            <div class="menu-title">Modificado</div>
+            <button data-filter-date="all" class="menu-item active">Cualquier fecha</button>
+            <button data-filter-date="today" class="menu-item">Hoy</button>
+            <button data-filter-date="week" class="menu-item">Últimos 7 días</button>
+            <button data-filter-date="month" class="menu-item">Últimos 30 días</button>
+            <div class="menu-separator"></div>
+            <div class="menu-title">Tamaño</div>
+            <button data-filter-size="all" class="menu-item active">Cualquier tamaño</button>
+            <button data-filter-size="small" class="menu-item">Menos de 1 MB</button>
+            <button data-filter-size="medium" class="menu-item">1–100 MB</button>
+            <button data-filter-size="large" class="menu-item">Más de 100 MB</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="tool-wrap">
+          <button id="new-btn" class="tool" data-menu="new-menu">
+            <svg class="ico"><use href="#i-folder-plus"/></svg>
+            <span>Nuevo</span>
+            <svg class="caret"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div id="new-menu" class="menu hidden">
+            <button class="menu-item" data-action="new-folder"><svg class="ico"><use href="#i-folder-plus"/></svg>Carpeta<span class="shortcut">⌘⇧N</span></button>
+            <button class="menu-item" data-action="new-file"><svg class="ico"><use href="#i-file-plus"/></svg>Archivo en blanco</button>
+          </div>
+        </div>
+        <div class="tool-sep"></div>
+        <button class="tool" data-action="cut"><svg class="ico"><use href="#i-cut"/></svg><span>Cortar</span></button>
+        <button class="tool" data-action="copy"><svg class="ico"><use href="#i-copy"/></svg><span>Copiar</span></button>
+        <button class="tool" data-action="paste"><svg class="ico"><use href="#i-paste"/></svg><span>Pegar</span></button>
+        <button class="tool" data-action="rename"><svg class="ico"><use href="#i-pen"/></svg><span>Renombrar</span></button>
+        <button class="tool danger" data-action="delete"><svg class="ico"><use href="#i-trash"/></svg><span>Eliminar</span></button>
+        <div class="tool-wrap">
+          <button id="share-btn" class="tool" data-menu="share-menu">
+            <svg class="ico"><use href="#i-share"/></svg>
+            <span>Compartir</span>
+          </button>
+          <div id="share-menu" class="menu hidden">
+            <button class="menu-item" data-action="reveal"><svg class="ico"><use href="#i-folder"/></svg>Mostrar en Finder</button>
+            <button class="menu-item" data-action="copy-path"><svg class="ico"><use href="#i-copy-path"/></svg>Copiar ruta</button>
+          </div>
+        </div>
+        <div class="tool-sep"></div>
+        <button id="split-btn" class="tool" data-action="split"><svg class="ico"><use href="#i-split"/></svg><span>Vista dividida</span><kbd>F3</kbd></button>
+        <button id="terminal-btn" class="tool" data-action="terminal"><svg class="ico"><use href="#i-terminal"/></svg><span>Terminal</span><kbd>F4</kbd></button>
+        <button id="hidden-btn" class="tool" data-action="hidden"><svg class="ico"><use href="#i-eye-off"/></svg><span>Ocultos</span><kbd>⌘⇧.</kbd></button>
+        <button id="preview-btn" class="tool" data-action="preview"><svg class="ico"><use href="#i-eye"/></svg><span>Vista previa</span></button>
+        <button class="tool" data-action="properties"><svg class="ico"><use href="#i-info"/></svg><span>Propiedades</span><kbd>⌥↵</kbd></button>
+        <div class="tool-spacer"></div>
+        <div class="viewswitch">
+          <button data-view="details" title="Detalles"><svg class="ico"><use href="#i-details"/></svg></button>
+          <button data-view="icons" title="Íconos"><svg class="ico"><use href="#i-icons"/></svg></button>
+          <button data-view="list" title="Lista"><svg class="ico"><use href="#i-list"/></svg></button>
+          <button data-view="columns" title="Columnas"><svg class="ico"><use href="#i-columns"/></svg></button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="side-section">
+            <div class="side-header">Acceso rápido</div>
+            <div id="quick-places" class="side-list"></div>
+          </div>
+          <div class="side-section">
+            <div class="side-header">Dispositivos</div>
+            <div id="volumes" class="side-list"></div>
+          </div>
+          <div class="side-section">
+            <div class="side-header">Favoritos <button id="add-favorite" class="side-add" title="Añadir carpeta actual">+</button></div>
+            <div id="favorites" class="side-list"></div>
+          </div>
+          <div class="side-section tags-section">
+            <div class="side-header">Etiquetas</div>
+            <div class="tags">
+              <span><i class="tag red"></i>Rojo</span>
+              <span><i class="tag orange"></i>Naranja</span>
+              <span><i class="tag yellow"></i>Amarillo</span>
+              <span><i class="tag green"></i>Verde</span>
+              <span><i class="tag blue"></i>Azul</span>
+            </div>
+          </div>
+        </aside>
+
+        <main class="main">
+          <div class="content-row">
+          <div id="panes" class="panes">
+            <section id="pane-0" class="pane active">
+              <div class="pane-header">
+                <div class="pane-title"><svg class="ico folder-ico"><use href="#i-folder"/></svg><span id="pane-name-0" class="pane-name">Explorador</span><span id="pane-count-0" class="pane-count"></span></div>
+                <div id="pane-path-0" class="pane-path"></div>
+              </div>
+              <div id="pane-content-0" class="pane-content"></div>
+            </section>
+            <section id="pane-1" class="pane hidden">
+              <div class="pane-header">
+                <div class="pane-title"><svg class="ico folder-ico"><use href="#i-folder"/></svg><span id="pane-name-1" class="pane-name">Explorador</span><span id="pane-count-1" class="pane-count"></span></div>
+                <div id="pane-path-1" class="pane-path"></div>
+              </div>
+              <div id="pane-content-1" class="pane-content"></div>
+            </section>
+          </div>
+
+          <aside id="preview-pane" class="preview-pane hidden" aria-label="Vista previa">
+            <div class="preview-head">
+              <div class="preview-title"><svg class="ico"><use href="#i-eye"/></svg><span>Vista previa</span></div>
+              <div class="preview-head-actions">
+                <button id="preview-quicklook" class="preview-link" title="Abrir en Quick Look (Espacio)" disabled>Vista rápida</button>
+                <button id="preview-close" class="icon-btn" title="Ocultar vista previa"><svg class="ico"><use href="#i-close"/></svg></button>
+              </div>
+            </div>
+            <div id="preview-body" class="preview-body"></div>
+          </aside>
+          </div>
+
+          <div id="terminal-panel" class="terminal-panel hidden">
+            <div class="terminal-head">
+              <span>Terminal — zsh</span>
+              <div class="terminal-actions">
+                <button id="terminal-clear" class="terminal-btn">Limpiar</button>
+                <button id="terminal-close" class="terminal-btn" title="Cerrar terminal">×</button>
+              </div>
+            </div>
+            <div id="terminal"></div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="statusbar">
+        <div id="status-text" class="status-text">Cargando…</div>
+        <div class="status-right">
+          <div class="zoom">
+            <button id="zoom-out" class="status-btn" title="Alejar">−</button>
+            <input id="zoom" type="range" min="44" max="128" value="64" />
+            <button id="zoom-in" class="status-btn" title="Acercar">+</button>
+          </div>
+          <div class="status-views">
+            <button data-view="details" title="Detalles"><svg class="ico"><use href="#i-details"/></svg></button>
+            <button data-view="icons" title="Íconos"><svg class="ico"><use href="#i-icons"/></svg></button>
+            <button data-view="list" title="Lista"><svg class="ico"><use href="#i-list"/></svg></button>
+            <button data-view="columns" title="Columnas"><svg class="ico"><use href="#i-columns"/></svg></button>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <div id="context-menu" class="context-menu hidden"></div>
+
+    <div id="prompt-modal" class="overlay hidden">
+      <div class="modal">
+        <div id="prompt-title" class="modal-title">Nueva carpeta</div>
+        <input id="prompt-input" class="modal-input" spellcheck="false" autocomplete="off" />
+        <div id="prompt-error" class="modal-error"></div>
+        <div class="modal-actions">
+          <button id="prompt-cancel" class="btn secondary">Cancelar</button>
+          <button id="prompt-accept" class="btn primary">Crear</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="openwith-modal" class="overlay hidden">
+      <div class="modal openwith">
+        <div class="modal-head">
+          <div id="openwith-title" class="modal-title">Abrir con…</div>
+          <button id="openwith-close" class="icon-btn" title="Cerrar"><svg class="ico"><use href="#i-close"/></svg></button>
+        </div>
+        <div id="openwith-target" class="openwith-target"></div>
+        <div class="openwith-search-wrap">
+          <svg class="search-ico"><use href="#i-search"/></svg>
+          <input id="openwith-search" class="modal-input openwith-search" placeholder="Buscar aplicación…" spellcheck="false" autocomplete="off" />
+        </div>
+        <div id="openwith-hint" class="openwith-hint"></div>
+        <div id="openwith-list" class="openwith-list" role="listbox" aria-label="Aplicaciones"></div>
+        <div id="openwith-error" class="modal-error"></div>
+        <div class="modal-actions openwith-actions">
+          <button id="openwith-custom" class="btn secondary">Elegir otra aplicación…</button>
+          <button id="openwith-cancel" class="btn secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="properties-modal" class="overlay hidden">
+      <div class="modal properties">
+        <div class="modal-head">
+          <div id="properties-title" class="modal-title">Propiedades</div>
+          <button id="properties-close" class="icon-btn"><svg class="ico"><use href="#i-close"/></svg></button>
+        </div>
+        <div id="properties-body" class="properties-body"></div>
+        <div class="modal-actions">
+          <button id="properties-hash" class="btn secondary">Calcular SHA-256</button>
+          <button id="properties-done" class="btn primary">Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="vendor/xterm.js"></script>
+    <script src="vendor/addon-fit.js"></script>
+    <script src="explorer.js"></script>
+  </body>
+</html>

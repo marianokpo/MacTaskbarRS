@@ -1,0 +1,491 @@
+/* Wi-Fi fallback panel: connected/saved networks, power switch and native menu shortcut. */
+:root {
+  color-scheme: dark;
+  --panel: rgba(28, 28, 32, 0.9);
+  --border: rgba(255, 255, 255, 0.12);
+  --hover: rgba(255, 255, 255, 0.075);
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f2f2f5;
+  --muted: #a0a0a9;
+  --muted-2: #7c7c86;
+  --accent: #4cc2ff;
+  --danger: #ff6f65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  padding: 8px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 2px 10px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.status {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.refresh {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: default;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.refresh:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.refresh svg {
+  width: 14px;
+  height: 14px;
+}
+
+.refresh.spinning svg {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.15s ease;
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 2px;
+  left: 2px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s ease;
+}
+
+.switch input:checked + .track {
+  background: var(--accent);
+}
+
+.switch input:checked + .track::after {
+  transform: translateX(16px);
+}
+
+.hint {
+  flex: 0 0 auto;
+  padding-top: 6px;
+  color: var(--muted-2);
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+
+.hint.hidden {
+  display: none;
+}
+
+.sections {
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.sections::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sections::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sections::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sections::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.section + .section {
+  margin-top: 8px;
+}
+
+.section.hidden {
+  display: none;
+}
+
+.section-label {
+  margin: 4px 8px 4px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.networks {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.network {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: default;
+  transition: background 0.12s ease;
+}
+
+.network:hover {
+  background: var(--hover);
+}
+
+.network.connected {
+  background: rgba(76, 194, 255, 0.1);
+}
+
+.network.connected:hover {
+  background: rgba(76, 194, 255, 0.14);
+}
+
+.network .ssid {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signal {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  gap: 2px;
+  width: 16px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.signal i {
+  display: block;
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.22;
+}
+
+.signal i:nth-child(1) {
+  height: 4px;
+}
+
+.signal i:nth-child(2) {
+  height: 7px;
+}
+
+.signal i:nth-child(3) {
+  height: 10px;
+}
+
+.signal i:nth-child(4) {
+  height: 13px;
+}
+
+.signal[data-level="1"] i:nth-child(1),
+.signal[data-level="2"] i:nth-child(-n + 2),
+.signal[data-level="3"] i:nth-child(-n + 3),
+.signal[data-level="4"] i:nth-child(-n + 4) {
+  opacity: 1;
+}
+
+.network.connected .signal {
+  color: var(--accent);
+}
+
+.badge {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted-2);
+}
+
+.badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.badge .check {
+  color: var(--accent);
+}
+
+.empty {
+  padding: 18px 10px;
+  color: var(--muted-2);
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.empty.hidden {
+  display: none;
+}
+
+.open {
+  flex: 0 0 auto;
+  height: 32px;
+  margin-top: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 11.5px;
+  cursor: default;
+  transition: background 0.12s ease;
+}
+
+.open:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.native {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  margin-top: 8px;
+  border: 1px solid rgba(76, 194, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(76, 194, 255, 0.1);
+  color: #9fd8ff;
+  font-size: 11.5px;
+  cursor: default;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.native:hover {
+  background: rgba(76, 194, 255, 0.16);
+  border-color: rgba(76, 194, 255, 0.4);
+}
+
+.native svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- Password dialog ---------- */
+
+.password {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(10, 10, 12, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.password.hidden {
+  display: none;
+}
+
+.password-card {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #202024;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+.password-head {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.3;
+}
+
+.password-head strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#password-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+#password-input:focus {
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow: 0 0 0 3px rgba(76, 194, 255, 0.12);
+}
+
+.password-error {
+  min-height: 14px;
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 10.5px;
+  line-height: 1.25;
+}
+
+.password-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.btn {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  cursor: default;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+}
+
+.btn.secondary {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+}
+
+.btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn.primary {
+  border: 1px solid #0a84ff;
+  background: #0a84ff;
+  color: #fff;
+}
+
+.btn.primary:hover {
+  background: #2b96ff;
+  border-color: #2b96ff;
+}

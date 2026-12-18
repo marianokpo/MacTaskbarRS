@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>es</string>
+	<key>CFBundleDisplayName</key>
+	<string>Mac Taskbar RS</string>
+	<key>CFBundleExecutable</key>
+	<string>mac-taskbar-rs</string>
+	<key>CFBundleIconFile</key>
+	<string>icon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.mariano.mactaskbar</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Explorador</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.6.5</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>Mac Taskbar RS usa Accesibilidad para mover o redimensionar ventanas de otras apps y que no queden debajo de la barra en ninguna pantalla.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Mac Taskbar RS usa System Events para cerrar sesión, reiniciar o apagar el equipo desde el menú Inicio.</string>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Mac Taskbar RS captura el audio del sistema para aplicar volumen por aplicación y boost hasta 150%.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>Mac Taskbar RS accede al Escritorio para listar, buscar, previsualizar y gestionar tus archivos desde el Explorador.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Mac Taskbar RS accede a Documentos para listar, buscar, previsualizar y gestionar tus archivos desde el Explorador.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>Mac Taskbar RS accede a Descargas para listar, buscar, previsualizar y gestionar tus archivos desde el Explorador.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSNetworkVolumesUsageDescription</key>
+	<string>Mac Taskbar RS accede a volúmenes de red para mostrar tus archivos en el Explorador.</string>
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>Mac Taskbar RS accede a volúmenes extraíbles para mostrar tus archivos en el Explorador.</string>
+</dict>
+</plist>

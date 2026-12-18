@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- User watchdog. __HOME__ is replaced by scripts/install-login-items.sh. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mariano.mactaskbar-rs</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>__HOME__/Library/Application Support/MacTaskbarRS/watchdog.sh</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StartInterval</key>
+  <integer>10</integer>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/MacTaskbarRS.watchdog.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/MacTaskbarRS.watchdog.err.log</string>
+</dict>
+</plist>

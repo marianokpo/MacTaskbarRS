@@ -1,0 +1,29 @@
+# Rust build artifacts
+target/
+src-tauri/target/
+
+# Swift helper binaries (compiled by scripts/build.sh)
+scripts/audio-apps
+scripts/audio-mixer
+scripts/window-bridge
+
+# Generated app bundle files (the dist/ template is kept)
+dist/MacTaskbarRS.app/Contents/MacOS/
+dist/MacTaskbarRS.app/Contents/Resources/audio-apps
+dist/MacTaskbarRS.app/Contents/Resources/audio-mixer
+dist/MacTaskbarRS.app/Contents/Resources/window-bridge
+dist/MacTaskbarRS.app/Contents/Resources/explorer-dock.png
+dist/MacTaskbarRS.app/Contents/_CodeSignature/
+dist/*.zip
+dist/*.dmg
+dist/*.sha256
+release-notes.md
+
+# Local tooling and logs
+.DS_Store
+*.log
+.env
+.vscode/
+.idea/
+*.swp
+*.swo

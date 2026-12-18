@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust unit tests
+        run: cargo test --release --manifest-path src-tauri/Cargo.toml
+
+      - name: Build app, ZIP and DMG
+        run: |
+          ./scripts/package.sh
+          MACTASKBAR_DMG_SKIP_BUILD=1 ./scripts/dmg.sh
+
+      - name: Resolve version and release notes
+        id: meta
+        run: |
+          VERSION=$(awk -F'"' '/^version = /{print $2; exit}' src-tauri/Cargo.toml)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          ./scripts/release-notes.sh "$VERSION" "${GITHUB_REF_NAME}" > release-notes.md
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ steps.meta.outputs.version }}"
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/MacTaskbarRS-${VERSION}.dmg" \
+            "dist/MacTaskbarRS-${VERSION}.dmg.sha256" \
+            "dist/MacTaskbarRS-${VERSION}.zip" \
+            --title "Mac Taskbar RS ${VERSION}" \
+            --notes-file release-notes.md \
+            --verify-tag

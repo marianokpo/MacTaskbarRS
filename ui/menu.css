@@ -1,0 +1,193 @@
+/* Taskbar context menus: app jump menu and taskbar background menu. */
+:root {
+  color-scheme: dark;
+  --text: #f5f5f7;
+  --muted: #a8a8b0;
+  --icon: #c9c9d0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  padding: 4px 5px 6px;
+}
+
+.panel {
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(30, 30, 35, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  height: 42px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.header.hidden {
+  display: none;
+}
+
+.header-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  background: linear-gradient(145deg, #4b4b52, #242428);
+  color: #fff;
+}
+
+.header-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.header-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.items {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 31px;
+  flex: 0 0 31px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: default;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.item:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.item:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.item:disabled {
+  cursor: default;
+}
+
+.item:disabled:not(.section) {
+  opacity: 0.42;
+}
+
+.item-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-icon {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  display: grid;
+  place-items: center;
+  color: var(--icon);
+}
+
+.item-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.item.danger {
+  color: #ff9a9a;
+}
+
+.item.danger .item-icon {
+  color: #ff9a9a;
+}
+
+.item.danger:hover:not(:disabled) {
+  background: rgba(255, 82, 82, 0.2);
+  color: #ffc2c2;
+}
+
+.item.section {
+  height: 22px;
+  flex: 0 0 22px;
+  padding: 0 9px;
+  font-size: 11px;
+  color: var(--muted);
+  background: transparent;
+}
+
+.item.window-item {
+  height: 31px;
+}
+
+.sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: rgba(255, 255, 255, 0.12);
+  flex: 0 0 auto;
+}
+
+.item.checked .item-icon {
+  color: var(--accent, #4cc2ff);
+}

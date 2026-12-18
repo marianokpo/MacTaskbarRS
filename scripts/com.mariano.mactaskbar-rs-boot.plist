@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Boot helper: waits for the console user and launches MacTaskbarRS early. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.mariano.mactaskbar-rs-boot</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>/Library/Application Support/MacTaskbarRS/start-at-login.sh</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Library/Logs/MacTaskbarRS-boot.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Library/Logs/MacTaskbarRS-boot.err.log</string>
+</dict>
+</plist>
