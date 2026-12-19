@@ -1,5 +1,34 @@
 # Instalador `.dmg` y permisos
 
+## Estado actual del build (sin pagar Apple Developer)
+
+- **Lo que se publica hoy (`v0.6.5`)**: la app y el DMG se firman localmente con el certificado **autofirmado `MacTaskbarRS Dev`**; no hay Developer ID ni notarización de Apple. No requiere ninguna cuenta paga.
+- **Qué implica**: el DMG se instala y funciona normalmente en esta Mac (y en Macs de confianza). En otra Mac, Gatekeeper puede mostrar *"no se puede verificar el desarrollador"*: se abre con *clic derecho → Abrir* o *Ajustes del Sistema → Privacidad y seguridad → Abrir igualmente*. No es un error del DMG.
+- **Qué se necesita para compilar gratis**:
+  - macOS 14.2 o superior.
+  - Xcode Command Line Tools: `xcode-select --install`.
+  - Rust stable: `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh` y `source "$HOME/.cargo/env"`.
+  - No hace falta Node.js, cuenta de Apple ni tarjeta de crédito.
+- **Cómo compilar e instalar gratis**:
+  ```sh
+  git clone https://github.com/marianokpo/MacTaskbarRS.git
+  cd MacTaskbarRS
+  git switch main
+
+  # Opcional pero recomendado una vez por Mac: crea un certificado local
+  # "MacTaskbarRS Dev" para que los permisos TCC sobrevivan a recompilaciones.
+  # Puede pedir Touch ID/contraseña de tu usuario para confiar el certificado.
+  ./scripts/setup-signing-cert.sh
+
+  ./scripts/build.sh     # compila helpers Swift + Rust y arma/firma la app
+  ./scripts/install.sh   # copia a /Applications y reinicia la app
+  ./scripts/package.sh   # ZIP local (gratis)
+  ./scripts/dmg.sh       # DMG local con LEEME - Permisos.txt (gratis)
+  ```
+  Si no ejecutás `setup-signing-cert.sh`, `build.sh` firma ad-hoc; la app funciona igual, pero macOS puede pedir nuevamente los permisos TCC después de cada recompilación.
+- **Qué agrega pagar Apple Developer Program (opcional)**: solo la firma **Developer ID Application** + notarización, que evita la advertencia de Gatekeeper en Macs de terceros que descarguen el DMG. No agrega funcionalidades a la app. El resto de este documento explica ese camino opcional.
+
+
 `scripts/dmg.sh` genera un `.dmg` comprimido (`UDZO`) con:
 
 - `MacTaskbarRS.app` (el bundle firmado por `scripts/build.sh`);

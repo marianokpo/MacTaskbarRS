@@ -1,6 +1,12 @@
 #!/bin/zsh
 # Build MacTaskbarRS.app and create dist/MacTaskbarRS-<version>.dmg.
 #
+# FREE LOCAL BUILD (current release state): no paid Apple Developer Program is
+# needed. The default run uses the local self-signed "MacTaskbarRS Dev"
+# identity (or ad-hoc fallback) and produces a DMG that works on this Mac and
+# trusted Macs; Gatekeeper on other Macs may require right-click -> Open.
+# To build locally: ./scripts/build.sh && ./scripts/dmg.sh
+#
 # Local/development builds use the stable "MacTaskbarRS Dev" identity (TCC
 # grants survive rebuilds) and produce an unsigned-for-Gatekeeper DMG for this
 # Mac / internal use. Public distribution needs a Developer ID Application

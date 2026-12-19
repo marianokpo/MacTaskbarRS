@@ -101,6 +101,9 @@ Update the same version in:
 
 ## Stable local signing (keep TCC grants between rebuilds)
 
+> **Free local build — no paid Apple account needed.** `scripts/build.sh`, `install.sh`, `package.sh` and `dmg.sh` work entirely with the free local `MacTaskbarRS Dev` certificate (or ad-hoc fallback). The current `v0.6.5` DMG is signed this way and is **not** Developer ID/notarized; other Macs may show the Gatekeeper warning (right-click → Open). Developer ID signing + notarization is optional and only needed to distribute a warning-free public DMG; see [DMG.md](DMG.md).
+
+
 Ad-hoc signatures identify the app by its `cdhash`, so every rebuild looks like a new app to macOS TCC while System Settings still shows the old entry enabled. To keep Accessibility, Screen Recording and audio permissions across local rebuilds, sign with a stable certificate stored in a **dedicated keychain** whose password is known to the build scripts:
 
 ```sh

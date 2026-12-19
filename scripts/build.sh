@@ -1,5 +1,9 @@
 #!/bin/zsh
-# Build MacTaskbarRS.app into dist/ (ad-hoc signed).
+# Build MacTaskbarRS.app into dist/.
+# FREE LOCAL BUILD: no paid Apple Developer account is required. This script uses
+# the local self-signed "MacTaskbarRS Dev" certificate when available (run
+# ./scripts/setup-signing-cert.sh once) and falls back to ad-hoc signing.
+# See scripts/install.sh, package.sh and dmg.sh for the complete free flow.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

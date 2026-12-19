@@ -25,6 +25,9 @@
 
 The DMG includes `LEEME - Permisos.txt` (Spanish permission checklist), an `Applications` shortcut and the signed app. Signing, notarization and the full permission matrix are in [docs/DMG.md](docs/DMG.md) and [docs/PERMISSIONS.md](docs/PERMISSIONS.md).
 
+> **Current build status — free local build (no paid Apple account required).**
+> The published `v0.6.5` DMG is signed locally with the self-signed **`MacTaskbarRS Dev`** certificate; it is **not** signed with a paid Apple Developer ID and is **not** notarized. It works on this Mac and trusted Macs; on another Mac macOS may show a Gatekeeper warning (use *right-click → Open* or *System Settings → Privacy & Security → Open Anyway*). You do **not** need to pay for an Apple Developer Program to build, install or use the app: the free local build needs only macOS 14.2+, Xcode Command Line Tools (`xcode-select --install`) and Rust stable (`rustup`), then `./scripts/build.sh`, `./scripts/install.sh`, `./scripts/package.sh` and `./scripts/dmg.sh` (optionally `./scripts/setup-signing-cert.sh` once so TCC grants survive local rebuilds). A paid Developer ID + notarization is **optional** and only removes the Gatekeeper warning when distributing the DMG publicly; exact steps are in [docs/DMG.md](docs/DMG.md).
+
 ![Mac Taskbar RS taskbar](docs/screenshots/taskbar.png)
 
 ## Overview
